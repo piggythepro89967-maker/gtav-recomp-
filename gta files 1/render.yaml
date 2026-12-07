@@ -1,0 +1,25 @@
+# Render Static Site: serves ONLY ./web (launcher UI + public JS). No game data, no generated game code.
+# Headers enable cross-origin isolation (SharedArrayBuffer / wasm threads) and lock the page to same-origin.
+# NOT YET DEPLOYED/VERIFIED by me: check the headers with browser devtools after your first deploy.
+services:
+  - type: web
+    name: recomp-v-launcher
+    runtime: static
+    buildCommand: python3 tools/guard_no_proprietary.py web
+    staticPublishPath: web
+    headers:
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Cross-Origin-Embedder-Policy
+        value: require-corp
+      - path: /*
+        name: Cross-Origin-Resource-Policy
+        value: same-origin
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff

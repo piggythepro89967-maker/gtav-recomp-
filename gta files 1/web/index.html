@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RECOMP·V Launcher (prototype)</title>
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span>RECOMP</span><i>V</i><small>WEB LAUNCHER · PROTOTYPE</small></div>
+  <nav role="tablist">
+    <button id="nav-play" role="tab">Play</button><button id="nav-data" role="tab">Game Data</button>
+    <button id="nav-graphics" role="tab">Graphics</button><button id="nav-controls" role="tab">Controls</button>
+    <button id="nav-compat" role="tab">Compatibility</button><button id="nav-diag" role="tab">Diagnostics</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-play" class="tab">
+    <div class="hero">
+      <h1>Your game.<br>Your device.<br>Nothing uploaded.</h1>
+      <p>This launcher checks your Chromebook, links your own locally stored game files, and starts a runtime <b>if one is installed</b>. Game files stay on your device.</p>
+      <div class="row"><button id="play" class="cta">PLAY</button><button id="fs" class="ghost">Fullscreen</button><span id="prereq" class="badge"></span></div>
+      <p id="gameplay-note" class="mute"></p><p id="env-summary" class="mute"></p>
+    </div>
+    <div id="stage-wrap"><canvas id="stage" width="960" height="540"></canvas></div>
+  </section>
+  <section id="tab-data" class="tab"><h2>Game data</h2>
+    <p class="mute">Choose files from your own storage. They are read in this browser only (hashing, later by the runtime). Nothing is uploaded; this page cannot contact other servers.</p>
+    <p id="data-warn" class="warn"></p><div id="slots"></div>
+    <button id="regrant" class="ghost">Re-grant access to remembered files</button></section>
+  <section id="tab-graphics" class="tab"><h2>Graphics</h2><div id="preset-btns" class="row"></div>
+    <label>Resolution scale <output id="scale-val"></output><input id="scale" type="range" min="0.25" max="1" step="0.05"></label>
+    <p id="gfx-warn" class="warn"></p><pre id="preset-cfg"></pre>
+    <p class="mute">Presets are a configuration contract for the future runtime. Today only resolution scale affects the renderer test below.</p>
+    <h3>Renderer test</h3><div class="row"><select id="rt-api"><option value="webgpu">WebGPU</option><option value="webgl2">WebGL 2</option></select><button id="rt-run">Run 2-second test</button></div>
+    <canvas id="rt-canvas" width="480" height="270"></canvas><p id="rt-out" class="mute"></p>
+    <h3>Audio test</h3><button id="audio-test">Play test tone</button> <span id="audio-out" class="mute"></span></section>
+  <section id="tab-controls" class="tab"><h2>Controls</h2>
+    <p class="mono" id="pad-live"></p><p class="mute">Connect a controller (standard mapping) and press a button to see it here.</p>
+    <h3>Keyboard</h3><label>Layout <select id="key-preset"><option value="standard">Standard (mouse look)</option><option value="chromebook">Chromebook (no mouse buttons needed)</option></select></label><div id="keys"></div><button id="reset-keys" class="ghost">Reset keyboard defaults</button></section>
+  <section id="tab-compat" class="tab"><h2>Compatibility</h2><ul id="compat-list" class="checks"></ul><button id="rerun">Run again</button></section>
+  <section id="tab-diag" class="tab"><h2>Diagnostics</h2><pre id="log"></pre><button id="export">Export report (JSON)</button>
+    <p class="mute">The report contains device capabilities, settings, sizes and hashes you computed, and logs. It contains no file names or file contents.</p></section>
+</main>
+<div id="loading" hidden><div class="panel"><h2>Starting…</h2><ul id="stages"></ul><p id="load-err" class="warn"></p><button id="load-close">Close</button></div></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
